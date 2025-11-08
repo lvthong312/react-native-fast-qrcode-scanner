@@ -1,10 +1,16 @@
-import { View, StyleSheet } from 'react-native';
-import { FastQrcodeScannerView } from 'react-native-fast-qrcode-scanner';
+import { StyleSheet, View } from 'react-native';
+import { FastQRCodeScanner } from 'react-native-fast-qrcode-scanner';
 
 export default function App() {
   return (
     <View style={styles.container}>
-      <FastQrcodeScannerView color="#32a852" style={styles.box} />
+      <FastQRCodeScanner
+        style={styles.box}
+        onQrCodeScanned={(e) => {
+          console.log('value', e?.nativeEvent?.value);
+        }}
+        startCamera={true}
+      />
     </View>
   );
 }
@@ -16,8 +22,7 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   box: {
-    width: 60,
-    height: 60,
-    marginVertical: 20,
+    width: '100%',
+    height: '100%',
   },
 });

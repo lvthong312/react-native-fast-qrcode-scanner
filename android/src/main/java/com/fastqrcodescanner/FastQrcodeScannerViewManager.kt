@@ -1,6 +1,6 @@
 package com.fastqrcodescanner
 
-import android.graphics.Color
+import android.widget.Toast
 import com.facebook.react.module.annotations.ReactModule
 import com.facebook.react.uimanager.SimpleViewManager
 import com.facebook.react.uimanager.ThemedReactContext
@@ -16,6 +16,11 @@ class FastQrcodeScannerViewManager : SimpleViewManager<FastQrcodeScannerView>(),
 
   init {
     mDelegate = FastQrcodeScannerViewManagerDelegate(this)
+
+  }
+  override fun onDropViewInstance(view: FastQrcodeScannerView) {
+    super.onDropViewInstance(view)
+    view.stopCamera()
   }
 
   override fun getDelegate(): ViewManagerDelegate<FastQrcodeScannerView>? {
@@ -30,11 +35,18 @@ class FastQrcodeScannerViewManager : SimpleViewManager<FastQrcodeScannerView>(),
     return FastQrcodeScannerView(context)
   }
 
-  @ReactProp(name = "color")
-  override fun setColor(view: FastQrcodeScannerView?, color: String?) {
-    view?.setBackgroundColor(Color.parseColor(color))
-  }
 
+  @ReactProp(name = "startCamera")
+  override fun setStartCamera(view: FastQrcodeScannerView?, value: Boolean) {
+    if (value) {
+      Thread{
+        reactApplicationContext.currentActivity?.runOnUiThread {
+          Toast.makeText(reactApplicationContext.currentActivity, "Start", Toast.LENGTH_LONG).show()
+        }
+      }
+      view?.checkAndStartCamera()
+    }
+  }
   companion object {
     const val NAME = "FastQrcodeScannerView"
   }

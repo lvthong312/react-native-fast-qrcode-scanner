@@ -1,7 +1,11 @@
 import { codegenNativeComponent, type ViewProps } from 'react-native';
+import type { DirectEventHandler } from 'react-native/Libraries/Types/CodegenTypesNamespace';
 
-interface NativeProps extends ViewProps {
-  color?: string;
+export interface NativeProps extends ViewProps {
+  onQrCodeScanned?: DirectEventHandler<Readonly<{
+    value: string;
+  }>>;
+  startCamera?: boolean
 }
 
 export default codegenNativeComponent<NativeProps>('FastQrcodeScannerView');

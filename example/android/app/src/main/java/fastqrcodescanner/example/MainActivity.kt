@@ -1,9 +1,16 @@
 package fastqrcodescanner.example
 
+import android.Manifest
+import android.content.pm.PackageManager
+import android.os.Bundle
+import android.os.PersistableBundle
+import androidx.core.app.ActivityCompat
+import androidx.core.content.ContextCompat
 import com.facebook.react.ReactActivity
 import com.facebook.react.ReactActivityDelegate
 import com.facebook.react.defaults.DefaultNewArchitectureEntryPoint.fabricEnabled
 import com.facebook.react.defaults.DefaultReactActivityDelegate
+import com.fastqrcodescanner.FastQrcodeScannerView
 
 class MainActivity : ReactActivity() {
 
@@ -13,6 +20,10 @@ class MainActivity : ReactActivity() {
    */
   override fun getMainComponentName(): String = "FastQrcodeScannerExample"
 
+  override fun onCreate(savedInstanceState: Bundle?, persistentState: PersistableBundle?) {
+    super.onCreate(savedInstanceState, persistentState)
+//    FastQrcodeScannerView.instance?.checkAndStartCamera(this)
+  }
   /**
    * Returns the instance of the [ReactActivityDelegate]. We use [DefaultReactActivityDelegate]
    * which allows you to enable New Architecture with a single boolean flags [fabricEnabled]
